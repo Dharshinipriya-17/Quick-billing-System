@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Invoice - QuickBill</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .invoice-container {
+            display: flex;
+            gap: 2rem;
+            height: calc(100vh - 140px);
+        }
+
+        .product-selector {
+            flex: 1;
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bill-preview {
+            width: 400px;
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .product-card {
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            background: white;
+        }
+
+        .product-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .bill-items {
+            flex: 1;
+            overflow-y: auto;
+            margin: 1rem 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .bill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        .bill-total-section {
+            margin-top: auto;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .grand-total {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            border-top: 2px solid var(--border-color);
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        #customerName,
+        #customerPhone {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        #customerName:focus,
+        #customerPhone:focus {
+            border-color: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-bolt brand-icon"></i>
+                <span>QuickBill</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="invoice.html" class="nav-item active">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <span>New Invoice</span>
+                </a>
+                <a href="products.html" class="nav-item">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>Items</span>
+                </a>
+                <a href="customers.html" class="nav-item">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="marketing.html" class="nav-item">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>Marketing</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>New Sale</h2>
+                <div class="user-actions">
+                    <div class="profile-icon">DP</div>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <div class="invoice-container">
+                    <!-- Left: Product Selection -->
+                    <div class="product-selector">
+                        <div class="search-bar" style="width: 100%; margin-bottom: 1rem;">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="productSearch" placeholder="Search products...">
+                        </div>
+                        <div class="product-grid" id="productGrid">
+                            <!-- Products loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Bill Preview -->
+                    <div class="bill-preview">
+                        <h3 style="margin-bottom: 1rem;">Current Bill</h3>
+                        <div>
+                            <input type="text" id="customerName" placeholder="Customer Name" list="customerList"
+                                autocomplete="off">
+                            <datalist id="customerList"></datalist>
+                            <input type="text" id="customerPhone" placeholder="Phone Number">
+                        </div>
+
+                        <div class="bill-items" id="billItems">
+                            <!-- Cart items here -->
+                        </div>
+
+                        <div class="bill-total-section">
+                            <div class="total-row">
+                                <span>Subtotal</span>
+                                <span id="subTotal">₹ 0.00</span>
+                            </div>
+                            <div class="total-row">
+                                <span>Tax</span>
+                                <span id="taxTotal">₹ 0.00</span>
+                            </div>
+                            <div class="total-row grand-total">
+                                <span>Total</span>
+                                <span id="grandTotal">₹ 0.00</span>
+                            </div>
+                            <button class="btn btn-primary"
+                                style="width: 100%; justify-content: center; margin-top: 1rem;" id="checkoutBtn">
+                                Complete Sale
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/invoice-script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing - QuickBill</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-bolt brand-icon"></i>
+                <span>QuickBill</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="invoice.html" class="nav-item">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <span>New Invoice</span>
+                </a>
+                <a href="products.html" class="nav-item">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>Items</span>
+                </a>
+                <a href="customers.html" class="nav-item">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="marketing.html" class="nav-item active">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>Marketing</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>Marketing Campaigns</h2>
+                <div class="user-actions">
+                    <div class="profile-icon">DP</div>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <!-- WhatsApp Campaign -->
+                    <div
+                        style="background: white; padding: 2rem; border-radius: 1rem; border: 1px solid var(--border-color); box-shadow: var(--card-shadow);">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                            <i class="fa-brands fa-whatsapp" style="font-size: 2rem; color: #25D366;"></i>
+                            <h2 style="font-size: 1.25rem;">WhatsApp Blast</h2>
+                        </div>
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Send promotional messages to all
+                            your customers instantly.</p>
+
+                        <div class="form-group">
+                            <label>Campaign Name</label>
+                            <input type="text" placeholder="e.g. Diwali Sale"
+                                style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem;">
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea rows="4" placeholder="Type your message here..."
+                                style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem; font-family: inherit;"></textarea>
+                        </div>
+                        <button class="btn btn-primary"
+                            style="width: 100%; justify-content: center; background-color: #25D366;">
+                            <i class="fa-regular fa-paper-plane"></i> Send to 150 Customers
+                        </button>
+                    </div>
+
+                    <!-- Email Campaign -->
+                    <div
+                        style="background: white; padding: 2rem; border-radius: 1rem; border: 1px solid var(--border-color); box-shadow: var(--card-shadow);">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                            <i class="fa-regular fa-envelope" style="font-size: 2rem; color: #6366f1;"></i>
+                            <h2 style="font-size: 1.25rem;">Email Newsletter</h2>
+                        </div>
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Keep your customers engaged with
+                            monthly updates.</p>
+
+                        <div class="form-group">
+                            <label>Subject Line</label>
+                            <input type="text" placeholder="e.g. 50% Off on New Arrivals"
+                                style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem;">
+                        </div>
+                        <div class="form-group">
+                            <label>Template</label>
+                            <select
+                                style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem;">
+                                <option>Simple Text</option>
+                                <option>Product Showcase</option>
+                                <option>Discount Coupon</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; justify-content: center;">
+                            <i class="fa-regular fa-paper-plane"></i> Send Email
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

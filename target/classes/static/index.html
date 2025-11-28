@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - QuickBill</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-bolt brand-icon"></i>
+                <span>QuickBill</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item active">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="invoice.html" class="nav-item">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <span>New Invoice</span>
+                </a>
+                <a href="products.html" class="nav-item">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>Items</span>
+                </a>
+                <a href="customers.html" class="nav-item">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="marketing.html" class="nav-item">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>Marketing</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="settings.html" class="nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="dashboardSearch" placeholder="Search invoices, customers...">
+                </div>
+                <div class="user-actions">
+                    <button class="btn btn-primary" onclick="window.location.href='invoice.html'">
+                        <i class="fa-solid fa-plus"></i> Create Invoice
+                    </button>
+                    <div class="profile-icon">DP</div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <div class="welcome-section"
+                    style="display: flex; justify-content: space-between; align-items: end; margin-bottom: 2rem;">
+                    <div>
+                        <h1 style="font-size: 1.75rem; margin-bottom: 0.5rem;">Dashboard</h1>
+                        <p style="color: var(--text-secondary);">Overview of your business performance.</p>
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn" style="background: white; border: 1px solid var(--border-color);"
+                            onclick="window.location.href='products.html'">
+                            <i class="fa-solid fa-box"></i> Add Item
+                        </button>
+                        <button class="btn" style="background: white; border: 1px solid var(--border-color);"
+                            onclick="window.location.href='customers.html'">
+                            <i class="fa-solid fa-user-plus"></i> Add Customer
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-indian-rupee-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Sales</h3>
+                            <p class="stat-value" id="totalSales">₹ 0.00</p>
+                            <span class="stat-change positive">Lifetime</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-file-invoice-dollar"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Invoices</h3>
+                            <p class="stat-value" id="invoiceCount">0</p>
+                            <span class="stat-change">Total Generated</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Low Stock</h3>
+                            <p class="stat-value" id="lowStock">0</p>
+                            <span class="stat-change negative">Items < 10</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Grid: Chart + Recent Invoices -->
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem;">
+
+                    <!-- Chart Section -->
+                    <div
+                        style="background: white; padding: 1.5rem; border-radius: 1rem; border: 1px solid var(--border-color); box-shadow: var(--card-shadow);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1.1rem; font-weight: 600;">Sales Analytics</h3>
+                            <select
+                                style="border: none; background: #f1f5f9; padding: 0.25rem 0.5rem; border-radius: 0.5rem; font-size: 0.85rem;">
+                                <option>This Week</option>
+                                <option>This Month</option>
+                            </select>
+                        </div>
+                        <canvas id="dashboardChart" height="200"></canvas>
+                    </div>
+
+                    <!-- Recent Invoices (Compact) -->
+                    <div class="recent-section" style="height: fit-content;">
+                        <div class="section-header" style="margin-bottom: 1rem;">
+                            <h2 style="font-size: 1.1rem;">Recent Transactions</h2>
+                        </div>
+                        <div class="table-container">
+                            <table style="font-size: 0.9rem;">
+                                <thead>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Amount</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentInvoicesTable">
+                                    <!-- Loaded via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
